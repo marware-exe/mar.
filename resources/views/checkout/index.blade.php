@@ -11,11 +11,7 @@
              state: '',
              postal_code: '',
              country: 'Morocco',
-<<<<<<< HEAD
-             paymentMethod: 'PayPal',
-=======
              paymentMethod: 'Direct Payment',
->>>>>>> fb37c74 (Fix)
              selectAddress(addr) {
                  this.address_line1 = addr.address_line1;
                  this.address_line2 = addr.address_line2 || '';
@@ -57,10 +53,6 @@
                 <form id="checkout-form" action="{{ route('checkout.process') }}" method="POST" class="space-y-4">
                     @csrf
                     <input type="hidden" name="payment_method" :value="paymentMethod">
-<<<<<<< HEAD
-                    <input type="hidden" name="paypal_order_id" id="paypal-order-id" value="">
-=======
->>>>>>> fb37c74 (Fix)
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -104,35 +96,6 @@
                     </div>
                 </form>
 
-<<<<<<< HEAD
-                <!-- Payment Method Toggle / Visual Wrapper -->
-                <div class="border border-[#e5e5e5] dark:border-[#262626] p-4 bg-gray-50/50 dark:bg-[#151515]/30">
-                    <h3 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">{{ __('Payment Method') }}</h3>
-                    
-                    <div class="grid grid-cols-2 gap-4">
-                        <button type="button" 
-                                @click="paymentMethod = 'PayPal'"
-                                :class="paymentMethod === 'PayPal' ? 'border-red-500 bg-white dark:bg-black font-bold' : 'border-gray-200 dark:border-[#262626]'"
-                                class="flex items-center justify-center py-3 border text-xs tracking-wider uppercase transition-all duration-200">
-                            {{ __('PayPal Sandbox') }}
-                        </button>
-                        <button type="button" 
-                                @click="paymentMethod = 'Mock Checkout'"
-                                :class="paymentMethod === 'Mock Checkout' ? 'border-red-500 bg-white dark:bg-black font-bold' : 'border-gray-200 dark:border-[#262626]'"
-                                class="flex items-center justify-center py-3 border text-xs tracking-wider uppercase transition-all duration-200">
-                            {{ __('Simulated Payment') }}
-                        </button>
-                    </div>
-
-                    <!-- PayPal SDK Buttons Container -->
-                    <div x-show="paymentMethod === 'PayPal'" class="mt-6">
-                        <div id="paypal-button-container"></div>
-                        <p class="text-[9px] text-gray-400 uppercase tracking-widest text-center mt-2">{{ __('Tested under PayPal Sandbox environment.') }}</p>
-                    </div>
-
-                    <!-- Simulated / Mock payment button -->
-                    <div x-show="paymentMethod === 'Mock Checkout'" class="mt-6">
-=======
                 <!-- Payment Method / Visual Wrapper -->
                 <div class="border border-[#e5e5e5] dark:border-[#262626] p-4 bg-gray-50/50 dark:bg-[#151515]/30">
                     <h3 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">{{ __('Payment Method') }}</h3>
@@ -149,7 +112,6 @@
 
                     <!-- Place Order Button -->
                     <div class="mt-6">
->>>>>>> fb37c74 (Fix)
                         <button type="button" 
                                 @click="
                                     if(document.getElementById('checkout-form').reportValidity()) {
@@ -157,11 +119,7 @@
                                     }
                                 "
                                 class="w-full bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] py-3 text-xs font-bold tracking-widest uppercase hover:bg-red-500 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-300">
-<<<<<<< HEAD
-                            {{ __('Place Simulated Order') }}
-=======
                             {{ __('Place Order') }}
->>>>>>> fb37c74 (Fix)
                         </button>
                     </div>
                 </div>
@@ -205,42 +163,4 @@
 
         </div>
     </div>
-<<<<<<< HEAD
-
-    <!-- PayPal SDK -->
-    <script src="https://www.paypal.com/sdk/js?client-id=test&currency=USD"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Render PayPal Sandbox buttons
-            if (window.paypal) {
-                paypal.Buttons({
-                    createOrder: function(data, actions) {
-                        // In a real sandbox, convert MAD to USD dynamically or use sandbox conversion.
-                        // Here, we convert total from MAD to simulated USD (e.g. divide by 10) or just charge USD for test.
-                        let totalInUSD = ({{ $total }} / 10).toFixed(2);
-                        return actions.order.create({
-                            purchase_units: [{
-                                amount: {
-                                    value: totalInUSD
-                                }
-                            }]
-                        });
-                    },
-                    onApprove: function(data, actions) {
-                        return actions.order.capture().then(function(details) {
-                            // Set PayPal transaction details and submit form
-                            document.getElementById('paypal-order-id').value = data.orderID;
-                            document.getElementById('checkout-form').submit();
-                        });
-                    },
-                    onError: function(err) {
-                        console.error('PayPal SDK error', err);
-                    }
-                }).render('#paypal-button-container');
-            }
-        });
-    </script>
-
-=======
->>>>>>> fb37c74 (Fix)
 </x-app-layout>

@@ -1,6 +1,4 @@
 {
-<<<<<<< HEAD
-=======
     "Clothing": "Vêtements",
     "Shoes": "Chaussures",
     "Accessories": "Accessoires",
@@ -21,7 +19,6 @@
     "Backpacks": "Sacs à dos",
     "Candles": "Bougies",
     "Fragrances": "Parfums",
->>>>>>> fb37c74 (Fix)
     "You're logged in!": "Vous êtes connecté !",
     "Login": "Connexion",
     "Register": "S'inscrire",
@@ -46,9 +43,6 @@
     "Quick Add": "Ajout rapide",
     "Order Tracking": "Suivi de commande",
     "You can't review a product you haven't purchased": "Vous ne pouvez pas évaluer un produit que vous n'avez pas acheté",
-<<<<<<< HEAD
-    "Verified Purchase": "Achat vérifié"
-=======
     "Verified Purchase": "Achat vérifié",
     "Shop": "Boutique",
     "Shop All": "Tout acheter",
@@ -262,5 +256,4 @@
     "Create a customer or seller account.": "Créez un compte client ou vendeur.",
     "Your seller account registration is pending approval by the super admin. You will be notified once it is approved.": "Votre demande d'inscription en tant que vendeur est en attente d'approbation par le super administrateur. Vous serez notifié une fois approuvé.",
     "Enter your Mar Express tracking number (e.g. MAR-XXXXXXXX) to view the delivery status.": "Entrez votre numéro de suivi Mar Express (ex. MAR-XXXXXXXX) pour voir le statut de livraison."
->>>>>>> fb37c74 (Fix)
 }

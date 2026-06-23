@@ -21,11 +21,7 @@ class CheckoutController extends Controller
         if (empty($cart)) {
             return redirect()->route('cart.index')->with('toast', [
                 'type' => 'error',
-<<<<<<< HEAD
-                'message' => 'Your cart is empty.',
-=======
                 'message' => __('Your cart is empty.'),
->>>>>>> fb37c74 (Fix)
             ]);
         }
 
@@ -60,11 +56,7 @@ class CheckoutController extends Controller
     {
         $cart = session('cart', []);
         if (empty($cart)) {
-<<<<<<< HEAD
-            return redirect()->route('cart.index')->with('error', 'Your cart is empty.');
-=======
             return redirect()->route('cart.index')->with('error', __('Your cart is empty.'));
->>>>>>> fb37c74 (Fix)
         }
 
         $request->validate([
@@ -77,10 +69,6 @@ class CheckoutController extends Controller
             'postal_code' => 'required|string|max:255',
             'country' => 'required|string|max:255',
             'payment_method' => 'required|string',
-<<<<<<< HEAD
-            'paypal_order_id' => 'nullable|string',
-=======
->>>>>>> fb37c74 (Fix)
         ]);
 
         // Calculate totals and verify stock
@@ -92,21 +80,13 @@ class CheckoutController extends Controller
             if (!isset($products[$productId])) {
                 return redirect()->route('cart.index')->with('toast', [
                     'type' => 'error',
-<<<<<<< HEAD
-                    'message' => 'Some items in your cart are no longer available.',
-=======
                     'message' => __('Some items in your cart are no longer available.'),
->>>>>>> fb37c74 (Fix)
                 ]);
             }
             if ($products[$productId]->stock < $details['quantity']) {
                 return redirect()->route('cart.index')->with('toast', [
                     'type' => 'error',
-<<<<<<< HEAD
-                    'message' => 'Product ' . $products[$productId]->name . ' is out of stock.',
-=======
                     'message' => __('Product :name is out of stock.', ['name' => $products[$productId]->name]),
->>>>>>> fb37c74 (Fix)
                 ]);
             }
             $total += $products[$productId]->price * $details['quantity'];
@@ -135,11 +115,7 @@ class CheckoutController extends Controller
             'status' => 'Order Placed',
             'tracking_number' => $trackingNumber,
             'payment_method' => $request->payment_method,
-<<<<<<< HEAD
-            'payment_status' => $request->payment_method === 'PayPal' ? 'paid' : 'pending',
-=======
             'payment_status' => 'pending',
->>>>>>> fb37c74 (Fix)
             'shipping_address' => $shippingAddress,
         ]);
 
@@ -181,11 +157,7 @@ class CheckoutController extends Controller
     {
         return redirect()->route('checkout.index')->with('toast', [
             'type' => 'error',
-<<<<<<< HEAD
-            'message' => 'Checkout was cancelled.',
-=======
             'message' => __('Checkout was cancelled.'),
->>>>>>> fb37c74 (Fix)
         ]);
     }
 }

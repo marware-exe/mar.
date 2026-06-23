@@ -47,11 +47,7 @@
         <div>
             <!-- Category and Brand -->
             <div class="flex justify-between items-center mb-1 text-[9px] font-bold uppercase tracking-widest text-gray-400">
-<<<<<<< HEAD
-                <span>{{ $product->category->name }}</span>
-=======
                 <span>{{ __($product->category->name) }}</span>
->>>>>>> fb37c74 (Fix)
                 <span>{{ $product->brand }}</span>
             </div>
 

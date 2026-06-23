@@ -18,9 +18,6 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-<<<<<<< HEAD
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-=======
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
     protected static ?string $navigationLabel = 'My Products';
@@ -30,7 +27,6 @@ class ProductResource extends Resource
     protected static ?string $pluralModelLabel = 'Products';
 
     protected static ?int $navigationSort = 2;
->>>>>>> fb37c74 (Fix)
 
     public static function form(Schema $schema): Schema
     {
@@ -44,27 +40,15 @@ class ProductResource extends Resource
 
     public static function getRelations(): array
     {
-<<<<<<< HEAD
-        return [
-            //
-        ];
-=======
         return [];
->>>>>>> fb37c74 (Fix)
     }
 
     public static function getPages(): array
     {
         return [
-<<<<<<< HEAD
-            'index' => ListProducts::route('/'),
-            'create' => CreateProduct::route('/create'),
-            'edit' => EditProduct::route('/{record}/edit'),
-=======
             'index'  => ListProducts::route('/'),
             'create' => CreateProduct::route('/create'),
             'edit'   => EditProduct::route('/{record}/edit'),
->>>>>>> fb37c74 (Fix)
         ];
     }
 }

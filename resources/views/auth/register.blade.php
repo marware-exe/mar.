@@ -2,15 +2,9 @@
     <div class="min-h-[60vh] flex flex-col justify-center items-center">
         <div class="w-full max-w-md bg-white dark:bg-[#121212] border border-[#e5e5e5] dark:border-[#262626] p-8 shadow-sm">
             <h2 class="text-2xl font-bold tracking-tight mb-2 text-center uppercase">{{ __('Register') }}</h2>
-<<<<<<< HEAD
-            <p class="text-xs text-gray-500 dark:text-gray-400 text-center mb-6">Create a customer account to start shopping.</p>
-
-            <form action="{{ route('auth.register.post') }}" method="POST" class="space-y-4">
-=======
             <p class="text-xs text-gray-500 dark:text-gray-400 text-center mb-6">{{ __('Create a customer or seller account.') }}</p>
 
             <form action="{{ route('auth.register.post') }}" method="POST" class="space-y-4" x-data="{ role: '{{ old('role', 'customer') }}' }">
->>>>>>> fb37c74 (Fix)
                 @csrf
                 <div>
                     <label for="name" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{{ __('Full Name') }}</label>
@@ -33,8 +27,6 @@
                     <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="w-full bg-gray-50 dark:bg-[#151515] border border-gray-200 dark:border-[#262626] px-3 py-2 text-xs focus:outline-none focus:border-red-500 rounded-none">
                 </div>
 
-<<<<<<< HEAD
-=======
                 <div class="mb-4">
                     <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">{{ __('I want to register as a') }}</label>
                     <div class="grid grid-cols-2 gap-4">
@@ -72,7 +64,6 @@
                     </div>
                 </div>
 
->>>>>>> fb37c74 (Fix)
                 <div>
                     <label for="password" class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{{ __('Password') }}</label>
                     <input type="password" id="password" name="password" required class="w-full bg-gray-50 dark:bg-[#151515] border border-gray-200 dark:border-[#262626] px-3 py-2 text-xs focus:outline-none focus:border-red-500 rounded-none @error('password') border-red-500 @enderror">

@@ -2,12 +2,9 @@
 
 namespace App\Filament\Resources\SellerProfiles\Schemas;
 
-<<<<<<< HEAD
-=======
 use App\Models\User;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
->>>>>>> fb37c74 (Fix)
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
@@ -18,20 +15,6 @@ class SellerProfileForm
     {
         return $schema
             ->components([
-<<<<<<< HEAD
-                TextInput::make('user_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('store_name')
-                    ->required(),
-                TextInput::make('store_slug')
-                    ->required(),
-                Textarea::make('description')
-                    ->columnSpanFull(),
-                TextInput::make('status')
-                    ->required()
-                    ->default('pending'),
-=======
                 Section::make('Seller Details')
                     ->description('Account and store information.')
                     ->icon('heroicon-o-building-storefront')
@@ -70,7 +53,6 @@ class SellerProfileForm
                             ->rows(3)
                             ->columnSpan(2),
                     ]),
->>>>>>> fb37c74 (Fix)
             ]);
     }
 }

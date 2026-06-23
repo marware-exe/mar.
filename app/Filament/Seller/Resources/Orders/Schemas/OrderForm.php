@@ -2,12 +2,9 @@
 
 namespace App\Filament\Seller\Resources\Orders\Schemas;
 
-<<<<<<< HEAD
-=======
 use Filament\Forms\Components\Grid;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
->>>>>>> fb37c74 (Fix)
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
@@ -18,31 +15,6 @@ class OrderForm
     {
         return $schema
             ->components([
-<<<<<<< HEAD
-                TextInput::make('user_id')
-                    ->numeric(),
-                TextInput::make('guest_email')
-                    ->email(),
-                TextInput::make('guest_name'),
-                TextInput::make('total_price')
-                    ->required()
-                    ->numeric()
-                    ->prefix('$'),
-                TextInput::make('status')
-                    ->required()
-                    ->default('Order Placed'),
-                TextInput::make('tracking_number')
-                    ->required(),
-                TextInput::make('payment_method')
-                    ->required()
-                    ->default('PayPal'),
-                TextInput::make('payment_status')
-                    ->required()
-                    ->default('pending'),
-                Textarea::make('shipping_address')
-                    ->required()
-                    ->columnSpanFull(),
-=======
                 Section::make('Order Information')
                     ->description('Core details about this order.')
                     ->icon('heroicon-o-shopping-bag')
@@ -96,7 +68,6 @@ class OrderForm
                             ->columnSpanFull()
                             ->rows(3),
                     ]),
->>>>>>> fb37c74 (Fix)
             ]);
     }
 }

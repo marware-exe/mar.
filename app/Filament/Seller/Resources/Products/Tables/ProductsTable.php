@@ -6,14 +6,10 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
-<<<<<<< HEAD
-use Filament\Tables\Columns\TextColumn;
-=======
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
->>>>>>> fb37c74 (Fix)
 use Filament\Tables\Table;
 
 class ProductsTable
@@ -22,51 +18,6 @@ class ProductsTable
     {
         return $table
             ->columns([
-<<<<<<< HEAD
-                TextColumn::make('seller_profile_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('category_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
-                TextColumn::make('price')
-                    ->money()
-                    ->sortable(),
-                TextColumn::make('compare_at_price')
-                    ->money()
-                    ->sortable(),
-                TextColumn::make('stock')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('brand')
-                    ->searchable(),
-                TextColumn::make('tags')
-                    ->searchable(),
-                IconColumn::make('is_featured')
-                    ->boolean(),
-                IconColumn::make('is_new_arrival')
-                    ->boolean(),
-                IconColumn::make('is_active')
-                    ->boolean(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-=======
                 ImageColumn::make('media')
                     ->label('Photo')
                     ->getStateUsing(fn ($record) => $record->getFirstMediaUrl('gallery'))
@@ -154,19 +105,14 @@ class ProductsTable
             ])
             ->recordActions([
                 EditAction::make()->icon('heroicon-m-pencil-square'),
->>>>>>> fb37c74 (Fix)
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
-<<<<<<< HEAD
-            ]);
-=======
             ])
             ->emptyStateIcon('heroicon-o-tag')
             ->emptyStateHeading('No products yet')
             ->emptyStateDescription('Add your first product to start selling.');
->>>>>>> fb37c74 (Fix)
     }
 }

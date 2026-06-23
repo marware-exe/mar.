@@ -23,12 +23,7 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->name('auth.logout');
 
-<<<<<<< HEAD
-// Seller Apply Route (Guest/User)
-Route::post('/seller/apply', [HomeController::class, 'applySeller'])->name('seller.apply');
-=======
 
->>>>>>> fb37c74 (Fix)
 
 // Frontend Pages
 Route::get('/', [HomeController::class, 'index'])->name('home');

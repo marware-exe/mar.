@@ -49,11 +49,7 @@
                 <div>
                     <!-- Brand & Category -->
                     <div class="flex justify-between items-center mb-2 text-xs font-bold uppercase tracking-widest text-gray-400">
-<<<<<<< HEAD
-                        <a href="{{ route('products.index', ['category' => $product->category->slug]) }}" class="hover:text-red-500 transition-colors">{{ $product->category->name }}</a>
-=======
                         <a href="{{ route('products.index', ['category' => $product->category->slug]) }}" class="hover:text-red-500 transition-colors">{{ __($product->category->name) }}</a>
->>>>>>> fb37c74 (Fix)
                         <span>{{ $product->brand }}</span>
                     </div>
 
@@ -91,9 +87,6 @@
 
                     <!-- Description -->
                     <div class="prose prose-xs dark:prose-invert text-gray-600 dark:text-gray-400 mb-6 max-w-none text-xs leading-relaxed">
-<<<<<<< HEAD
-                        <p>{{ $product->description }}</p>
-=======
                         @php
                             $locale = app()->getLocale();
                             $descKey = 'description_' . $locale;
@@ -102,7 +95,6 @@
                                 : $product->description;
                         @endphp
                         <p>{{ $desc }}</p>
->>>>>>> fb37c74 (Fix)
                     </div>
 
                     <!-- Tags -->

@@ -51,11 +51,7 @@ class CartController extends Controller
         if ($product->stock < $quantity) {
             return back()->with('toast', [
                 'type' => 'error',
-<<<<<<< HEAD
-                'message' => 'Not enough stock available.',
-=======
                 'message' => __('Not enough stock available.'),
->>>>>>> fb37c74 (Fix)
             ]);
         }
 
@@ -66,11 +62,7 @@ class CartController extends Controller
             if ($product->stock < $newQty) {
                 return back()->with('toast', [
                     'type' => 'error',
-<<<<<<< HEAD
-                    'message' => 'Cannot add more. Not enough stock available.',
-=======
                     'message' => __('Cannot add more. Not enough stock available.'),
->>>>>>> fb37c74 (Fix)
                 ]);
             }
             $cart[$product->id]['quantity'] = $newQty;
@@ -84,11 +76,7 @@ class CartController extends Controller
 
         return back()->with('toast', [
             'type' => 'success',
-<<<<<<< HEAD
-            'message' => 'Product added to cart!',
-=======
             'message' => __('Product added to cart!'),
->>>>>>> fb37c74 (Fix)
         ]);
     }
 
@@ -100,11 +88,7 @@ class CartController extends Controller
         if (!$product) {
             return back()->with('toast', [
                 'type' => 'error',
-<<<<<<< HEAD
-                'message' => 'Product not found.',
-=======
                 'message' => __('Product not found.'),
->>>>>>> fb37c74 (Fix)
             ]);
         }
 
@@ -115,11 +99,7 @@ class CartController extends Controller
         if ($product->stock < $quantity) {
             return back()->with('toast', [
                 'type' => 'error',
-<<<<<<< HEAD
-                'message' => 'Not enough stock available.',
-=======
                 'message' => __('Not enough stock available.'),
->>>>>>> fb37c74 (Fix)
             ]);
         }
 
@@ -131,11 +111,7 @@ class CartController extends Controller
 
         return back()->with('toast', [
             'type' => 'success',
-<<<<<<< HEAD
-            'message' => 'Cart updated.',
-=======
             'message' => __('Cart updated.'),
->>>>>>> fb37c74 (Fix)
         ]);
     }
 
@@ -150,11 +126,7 @@ class CartController extends Controller
 
         return back()->with('toast', [
             'type' => 'success',
-<<<<<<< HEAD
-            'message' => 'Item removed from cart.',
-=======
             'message' => __('Item removed from cart.'),
->>>>>>> fb37c74 (Fix)
         ]);
     }
 }

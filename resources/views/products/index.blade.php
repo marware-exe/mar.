@@ -23,19 +23,11 @@
                             @foreach($categories as $cat)
                                 <div class="pl-2">
                                     <a href="{{ route('products.index', array_merge(request()->query(), ['category' => $cat->slug])) }}" class="block py-1 hover:text-red-500 transition-colors font-semibold {{ request('category') === $cat->slug ? 'text-red-500 font-bold' : 'text-gray-700 dark:text-gray-300' }}">
-<<<<<<< HEAD
-                                        {{ $cat->name }}
-                                    </a>
-                                    @foreach($cat->children as $sub)
-                                        <a href="{{ route('products.index', array_merge(request()->query(), ['category' => $sub->slug])) }}" class="block py-1 pl-3 hover:text-red-500 transition-colors {{ request('category') === $sub->slug ? 'text-red-500 font-bold' : 'text-gray-500 dark:text-gray-400' }}">
-                                            &mdash; {{ $sub->name }}
-=======
                                         {{ __($cat->name) }}
                                     </a>
                                     @foreach($cat->children as $sub)
                                         <a href="{{ route('products.index', array_merge(request()->query(), ['category' => $sub->slug])) }}" class="block py-1 pl-3 hover:text-red-500 transition-colors {{ request('category') === $sub->slug ? 'text-red-500 font-bold' : 'text-gray-500 dark:text-gray-400' }}">
                                             &mdash; {{ __($sub->name) }}
->>>>>>> fb37c74 (Fix)
                                         </a>
                                     @endforeach
                                 </div>

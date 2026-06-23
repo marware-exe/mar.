@@ -48,11 +48,7 @@ class AuthController extends Controller
 
                 return redirect()->route('auth.verify')
                     ->with('email', $user->email)
-<<<<<<< HEAD
-                    ->with('error', 'Your email is not verified yet. A new verification code has been sent to your email.');
-=======
                     ->with('error', __('Your email is not verified yet. A new verification code has been sent to your email.'));
->>>>>>> fb37c74 (Fix)
             }
 
             $request->session()->regenerate();
@@ -67,11 +63,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-<<<<<<< HEAD
-            'email' => 'The provided credentials do not match our records.',
-=======
             'email' => __('The provided credentials do not match our records.'),
->>>>>>> fb37c74 (Fix)
         ])->onlyInput('email');
     }
 
@@ -87,12 +79,9 @@ class AuthController extends Controller
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'phone' => 'nullable|string',
-<<<<<<< HEAD
-=======
             'role' => 'required|string|in:customer,seller',
             'store_name' => 'required_if:role,seller|nullable|string|max:255|unique:seller_profiles,store_name',
             'description' => 'required_if:role,seller|nullable|string',
->>>>>>> fb37c74 (Fix)
         ]);
 
         $user = User::create([
@@ -102,9 +91,6 @@ class AuthController extends Controller
             'phone' => $request->phone,
         ]);
 
-<<<<<<< HEAD
-        $user->assignRole('customer');
-=======
         if ($request->role === 'seller') {
             $user->assignRole('seller');
             
@@ -118,7 +104,6 @@ class AuthController extends Controller
         } else {
             $user->assignRole('customer');
         }
->>>>>>> fb37c74 (Fix)
 
         // Send code
         $code = strval(rand(100000, 999999));
@@ -133,11 +118,7 @@ class AuthController extends Controller
 
         return redirect()->route('auth.verify')
             ->with('email', $user->email)
-<<<<<<< HEAD
-            ->with('status', 'Registration successful! Verification code sent to email.');
-=======
             ->with('status', __('Registration successful! Verification code sent to email.'));
->>>>>>> fb37c74 (Fix)
     }
 
     public function showVerify()
@@ -163,11 +144,7 @@ class AuthController extends Controller
             ->first();
 
         if (!$record) {
-<<<<<<< HEAD
-            return back()->with('email', $request->email)->withErrors(['code' => 'Invalid or expired verification code.']);
-=======
             return back()->with('email', $request->email)->withErrors(['code' => __('Invalid or expired verification code.')]);
->>>>>>> fb37c74 (Fix)
         }
 
         $user = User::where('email', $request->email)->first();
@@ -186,11 +163,7 @@ class AuthController extends Controller
             return redirect()->route('home');
         }
 
-<<<<<<< HEAD
-        return redirect()->route('auth.login')->with('error', 'User not found.');
-=======
         return redirect()->route('auth.login')->with('error', __('User not found.'));
->>>>>>> fb37c74 (Fix)
     }
 
     public function logout(Request $request)
@@ -201,11 +174,7 @@ class AuthController extends Controller
 
         Session::flash('toast', [
             'type' => 'info',
-<<<<<<< HEAD
-            'message' => 'Logged out successfully.',
-=======
             'message' => __('Logged out successfully.'),
->>>>>>> fb37c74 (Fix)
         ]);
 
         return redirect()->route('home');
@@ -233,11 +202,7 @@ class AuthController extends Controller
 
         return redirect()->route('auth.reset-password')
             ->with('email', $request->email)
-<<<<<<< HEAD
-            ->with('status', 'Verification code sent to email.');
-=======
             ->with('status', __('Verification code sent to email.'));
->>>>>>> fb37c74 (Fix)
     }
 
     public function showResetPassword()
@@ -264,11 +229,7 @@ class AuthController extends Controller
             ->first();
 
         if (!$record) {
-<<<<<<< HEAD
-            return back()->with('email', $request->email)->withErrors(['code' => 'Invalid or expired verification code.']);
-=======
             return back()->with('email', $request->email)->withErrors(['code' => __('Invalid or expired verification code.')]);
->>>>>>> fb37c74 (Fix)
         }
 
         $user = User::where('email', $request->email)->first();
@@ -277,10 +238,6 @@ class AuthController extends Controller
 
         $record->delete();
 
-<<<<<<< HEAD
-        return redirect()->route('auth.login')->with('status', 'Password reset successful! You can now log in.');
-=======
         return redirect()->route('auth.login')->with('status', __('Password reset successful! You can now log in.'));
->>>>>>> fb37c74 (Fix)
     }
 }

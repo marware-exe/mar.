@@ -151,11 +151,7 @@ class ProductController extends Controller
         if ($existing) {
             return back()->with('toast', [
                 'type' => 'info',
-<<<<<<< HEAD
-                'message' => 'You have already reviewed this product.',
-=======
                 'message' => __('You have already reviewed this product.'),
->>>>>>> fb37c74 (Fix)
             ]);
         }
 
@@ -169,11 +165,7 @@ class ProductController extends Controller
 
         return back()->with('toast', [
             'type' => 'success',
-<<<<<<< HEAD
-            'message' => 'Thank you for your review!',
-=======
             'message' => __('Thank you for your review!'),
->>>>>>> fb37c74 (Fix)
         ]);
     }
 
@@ -200,19 +192,11 @@ class ProductController extends Controller
         if ($user->wishlistProducts()->where('product_id', $product->id)->exists()) {
             $user->wishlistProducts()->detach($product->id);
             $status = 'removed';
-<<<<<<< HEAD
-            $msg = 'Removed from wishlist.';
-        } else {
-            $user->wishlistProducts()->attach($product->id);
-            $status = 'added';
-            $msg = 'Added to wishlist.';
-=======
             $msg = __('Removed from wishlist.');
         } else {
             $user->wishlistProducts()->attach($product->id);
             $status = 'added';
             $msg = __('Added to wishlist!');
->>>>>>> fb37c74 (Fix)
         }
 
         if (request()->ajax() || request()->wantsJson()) {

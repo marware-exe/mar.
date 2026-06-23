@@ -1,6 +1,4 @@
 {
-<<<<<<< HEAD
-=======
     "Clothing": "ملابس",
     "Shoes": "أحذية",
     "Accessories": "إكسسوارات",
@@ -21,7 +19,6 @@
     "Backpacks": "حقائب ظهر",
     "Candles": "شموع",
     "Fragrances": "عطور",
->>>>>>> fb37c74 (Fix)
     "You're logged in!": "لقد قمت بتسجيل الدخول بنجاح!",
     "Login": "تسجيل الدخول",
     "Register": "إنشاء حساب",
@@ -46,9 +43,6 @@
     "Quick Add": "إضافة سريعة",
     "Order Tracking": "تتبع الطلب",
     "You can't review a product you haven't purchased": "لا يمكنك تقييم منتج لم تقم بشرائه",
-<<<<<<< HEAD
-    "Verified Purchase": "شراء مؤكد"
-=======
     "Verified Purchase": "شراء مؤكد",
     "Shop": "المتجر",
     "Shop All": "تسوق الكل",
@@ -262,5 +256,4 @@
     "Create a customer or seller account.": "أنشئ حساب عميل أو بائع.",
     "Your seller account registration is pending approval by the super admin. You will be notified once it is approved.": "تسجيلك كبائع قيد الانتظار لموافقة المشرف العام. ستُخطر فور الموافقة.",
     "Enter your Mar Express tracking number (e.g. MAR-XXXXXXXX) to view the delivery status.": "أدخل رقم تتبع Mar Express (مثال: MAR-XXXXXXXX) لعرض حالة التوصيل."
->>>>>>> fb37c74 (Fix)
 }

@@ -10,12 +10,8 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[Fillable([
-<<<<<<< HEAD
-    'seller_profile_id', 'category_id', 'name', 'slug', 'description', 
-=======
     'seller_profile_id', 'category_id', 'name', 'slug', 'description',
     'description_fr', 'description_ar',
->>>>>>> fb37c74 (Fix)
     'price', 'compare_at_price', 'stock', 'brand', 'tags', 
     'is_featured', 'is_new_arrival', 'is_active'
 ])]

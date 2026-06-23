@@ -26,20 +26,6 @@ class SellerPanelProvider extends PanelProvider
         return $panel
             ->id('seller')
             ->path('seller')
-<<<<<<< HEAD
-            ->colors([
-                'primary' => Color::Amber,
-            ])
-            ->discoverResources(in: app_path('Filament/Seller/Resources'), for: 'App\Filament\Seller\Resources')
-            ->discoverPages(in: app_path('Filament/Seller/Pages'), for: 'App\Filament\Seller\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
-            ->discoverWidgets(in: app_path('Filament/Seller/Widgets'), for: 'App\Filament\Seller\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-=======
             ->brandName('Mar. Seller')
             ->brandLogo(null)
             ->favicon(null)
@@ -56,7 +42,6 @@ class SellerPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Seller/Widgets'), for: 'App\\Filament\\Seller\\Widgets')
             ->widgets([
                 AccountWidget::class,
->>>>>>> fb37c74 (Fix)
             ])
             ->middleware([
                 EncryptCookies::class,

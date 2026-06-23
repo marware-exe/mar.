@@ -6,10 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
-<<<<<<< HEAD
-=======
 use Filament\Tables\Filters\SelectFilter;
->>>>>>> fb37c74 (Fix)
 use Filament\Tables\Table;
 
 class SellerProfilesTable
@@ -18,31 +15,6 @@ class SellerProfilesTable
     {
         return $table
             ->columns([
-<<<<<<< HEAD
-                TextColumn::make('user_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('store_name')
-                    ->searchable(),
-                TextColumn::make('store_slug')
-                    ->searchable(),
-                TextColumn::make('status')
-                    ->searchable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                //
-            ])
-            ->recordActions([
-                EditAction::make(),
-=======
                 TextColumn::make('user.name')
                     ->label('Owner Name')
                     ->searchable()
@@ -96,19 +68,14 @@ class SellerProfilesTable
             ])
             ->recordActions([
                 EditAction::make()->icon('heroicon-m-pencil-square'),
->>>>>>> fb37c74 (Fix)
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
-<<<<<<< HEAD
-            ]);
-=======
             ])
             ->emptyStateIcon('heroicon-o-building-storefront')
             ->emptyStateHeading('No seller applications')
             ->emptyStateDescription('New seller registrations will appear here for review.');
->>>>>>> fb37c74 (Fix)
     }
 }

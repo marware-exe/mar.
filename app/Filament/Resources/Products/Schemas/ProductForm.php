@@ -2,22 +2,16 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
-<<<<<<< HEAD
-=======
 use App\Models\Category;
 use App\Models\SellerProfile;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
->>>>>>> fb37c74 (Fix)
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-<<<<<<< HEAD
-=======
 use Illuminate\Support\Str;
->>>>>>> fb37c74 (Fix)
 
 class ProductForm
 {
@@ -25,41 +19,6 @@ class ProductForm
     {
         return $schema
             ->components([
-<<<<<<< HEAD
-                TextInput::make('seller_profile_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('category_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('name')
-                    ->required(),
-                TextInput::make('slug')
-                    ->required(),
-                Textarea::make('description')
-                    ->required()
-                    ->columnSpanFull(),
-                TextInput::make('price')
-                    ->required()
-                    ->numeric()
-                    ->prefix('$'),
-                TextInput::make('compare_at_price')
-                    ->numeric()
-                    ->prefix('$'),
-                TextInput::make('stock')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                TextInput::make('brand')
-                    ->required(),
-                TextInput::make('tags'),
-                Toggle::make('is_featured')
-                    ->required(),
-                Toggle::make('is_new_arrival')
-                    ->required(),
-                Toggle::make('is_active')
-                    ->required(),
-=======
                 Section::make('Product Info')
                     ->description('Basic product details visible to customers.')
                     ->icon('heroicon-o-tag')
@@ -179,7 +138,6 @@ class ProductForm
                             ->maxFiles(8)
                             ->columnSpanFull(),
                     ]),
->>>>>>> fb37c74 (Fix)
             ]);
     }
 }

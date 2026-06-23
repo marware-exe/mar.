@@ -34,10 +34,6 @@ class DatabaseSeeder extends Seeder
         $admin->assignRole($adminRole);
 
         // 3. Create Sellers
-<<<<<<< HEAD
-        // Seller 1: Approved
-=======
->>>>>>> fb37c74 (Fix)
         $userSeller1 = User::create([
             'name' => 'Alex Vintage',
             'email' => 'seller1@mar.com',
@@ -54,10 +50,6 @@ class DatabaseSeeder extends Seeder
             'status' => 'approved',
         ]);
 
-<<<<<<< HEAD
-        // Seller 2: Approved
-=======
->>>>>>> fb37c74 (Fix)
         $userSeller2 = User::create([
             'name' => 'Sara Aura',
             'email' => 'seller2@mar.com',
@@ -74,10 +66,6 @@ class DatabaseSeeder extends Seeder
             'status' => 'approved',
         ]);
 
-<<<<<<< HEAD
-        // Seller 3: Pending
-=======
->>>>>>> fb37c74 (Fix)
         $userSeller3 = User::create([
             'name' => 'John Retro',
             'email' => 'seller3@mar.com',
@@ -104,107 +92,6 @@ class DatabaseSeeder extends Seeder
         ]);
         $customerUser->assignRole($customerRole);
 
-<<<<<<< HEAD
-        // 5. Create Categories
-        $clothing = Category::create(['name' => 'Clothing', 'slug' => 'clothing']);
-        $shoes = Category::create(['name' => 'Shoes', 'slug' => 'shoes']);
-        $accessories = Category::create(['name' => 'Accessories', 'slug' => 'accessories']);
-
-        $tshirts = Category::create(['name' => 'T-Shirts', 'slug' => 't-shirts', 'parent_id' => $clothing->id]);
-        $jackets = Category::create(['name' => 'Jackets', 'slug' => 'jackets', 'parent_id' => $clothing->id]);
-        $sneakers = Category::create(['name' => 'Sneakers', 'slug' => 'sneakers', 'parent_id' => $shoes->id]);
-        $caps = Category::create(['name' => 'Caps', 'slug' => 'caps', 'parent_id' => $accessories->id]);
-
-        // 6. Create Products
-        // Seller 1 Products
-        $p1 = Product::create([
-            'seller_profile_id' => $seller1->id,
-            'category_id' => $jackets->id,
-            'name' => 'Classic Denim Jacket',
-            'slug' => 'classic-denim-jacket',
-            'description' => 'Authentic vintage Levi\'s denim jacket. Soft worn-in feel, unisex regular fit.',
-            'price' => 650.00,
-            'compare_at_price' => 850.00,
-            'stock' => 5,
-            'brand' => 'Levi\'s',
-            'tags' => 'vintage,denim,jacket,levis',
-            'is_featured' => true,
-            'is_new_arrival' => false,
-            'is_active' => true,
-        ]);
-
-        $p2 = Product::create([
-            'seller_profile_id' => $seller1->id,
-            'category_id' => $tshirts->id,
-            'name' => '90s Graphic Band Tee',
-            'slug' => '90s-graphic-band-tee',
-            'description' => 'Rare retro oversized music tee from 1994. Single stitch, distressed look.',
-            'price' => 320.00,
-            'compare_at_price' => null,
-            'stock' => 2,
-            'brand' => 'Vintage Brand',
-            'tags' => '90s,band,oversized,distressed',
-            'is_featured' => true,
-            'is_new_arrival' => true,
-            'is_active' => true,
-        ]);
-
-        // Seller 2 Products
-        $p3 = Product::create([
-            'seller_profile_id' => $seller2->id,
-            'category_id' => $tshirts->id,
-            'name' => 'Organic Cotton White Tee',
-            'slug' => 'organic-cotton-white-tee',
-            'description' => 'Clean, heavyweight organic cotton tee. Ethically made, perfect minimalist basic.',
-            'price' => 240.00,
-            'compare_at_price' => 300.00,
-            'stock' => 25,
-            'brand' => 'Aura Wear',
-            'tags' => 'organic,cotton,basic,minimalist',
-            'is_featured' => false,
-            'is_new_arrival' => true,
-            'is_active' => true,
-        ]);
-
-        $p4 = Product::create([
-            'seller_profile_id' => $seller2->id,
-            'category_id' => $sneakers->id,
-            'name' => 'Eco-Leather Court Sneakers',
-            'slug' => 'eco-leather-court-sneakers',
-            'description' => 'Classic sleek silhouette made with premium vegan leather and recycled rubber soles.',
-            'price' => 890.00,
-            'compare_at_price' => 1100.00,
-            'stock' => 12,
-            'brand' => 'Aura Wear',
-            'tags' => 'sneakers,vegan,eco,shoes',
-            'is_featured' => true,
-            'is_new_arrival' => true,
-            'is_active' => true,
-        ]);
-
-        $p5 = Product::create([
-            'seller_profile_id' => $seller2->id,
-            'category_id' => $caps->id,
-            'name' => 'Minimalist Linen Cap',
-            'slug' => 'minimalist-linen-cap',
-            'description' => 'Lightweight linen unstructured dad hat. Adjustable brass closure, highly breathable.',
-            'price' => 150.00,
-            'compare_at_price' => null,
-            'stock' => 8,
-            'brand' => 'Aura Wear',
-            'tags' => 'cap,hat,linen,accessories',
-            'is_featured' => false,
-            'is_new_arrival' => false,
-            'is_active' => true,
-        ]);
-
-        // 7. Create Reviews
-        Review::create([
-            'user_id' => $customerUser->id,
-            'product_id' => $p1->id,
-            'rating' => 5,
-            'comment' => 'Amazing fit, exactly as described! True vintage piece.',
-=======
         // 5. Create Categories (parent + subcategories)
         $clothing     = Category::create(['name' => 'Clothing', 'slug' => 'clothing']);
         $shoes        = Category::create(['name' => 'Shoes', 'slug' => 'shoes']);
@@ -549,17 +436,10 @@ class DatabaseSeeder extends Seeder
             'product_id'       => $seededProducts[0]->id,
             'rating'           => 5,
             'comment'          => 'Amazing fit, exactly as described! True vintage piece.',
->>>>>>> fb37c74 (Fix)
             'verified_purchase' => true,
         ]);
 
         Review::create([
-<<<<<<< HEAD
-            'user_id' => $customerUser->id,
-            'product_id' => $p3->id,
-            'rating' => 4,
-            'comment' => 'Great basic tee, feels premium but fits slightly large.',
-=======
             'user_id'          => $customerUser->id,
             'product_id'       => $seededProducts[4]->id,
             'rating'           => 4,
@@ -572,7 +452,6 @@ class DatabaseSeeder extends Seeder
             'product_id'       => $seededProducts[5]->id,
             'rating'           => 5,
             'comment'          => 'Absolutely love these sneakers. Super clean look.',
->>>>>>> fb37c74 (Fix)
             'verified_purchase' => true,
         ]);
     }

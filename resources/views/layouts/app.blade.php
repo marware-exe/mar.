@@ -97,21 +97,13 @@
                             @foreach($menuCategories as $cat)
                                 <div class="px-3 py-2">
                                     <a href="{{ route('products.index', ['category' => $cat->slug]) }}" class="block font-bold text-[#1a1a1a] dark:text-[#f3f3f3] hover:text-red-500 transition-colors duration-200">
-<<<<<<< HEAD
-                                        {{ $cat->name }}
-=======
                                         {{ __($cat->name) }}
->>>>>>> fb37c74 (Fix)
                                     </a>
                                     @if($cat->children->count() > 0)
                                         <div class="mt-1 ml-3 border-l border-[#e5e5e5] dark:border-[#262626] pl-2 space-y-1">
                                             @foreach($cat->children as $sub)
                                                 <a href="{{ route('products.index', ['category' => $sub->slug]) }}" class="block text-[10px] text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors duration-200">
-<<<<<<< HEAD
-                                                    {{ $sub->name }}
-=======
                                                     {{ __($sub->name) }}
->>>>>>> fb37c74 (Fix)
                                                 </a>
                                             @endforeach
                                         </div>
@@ -185,30 +177,19 @@
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                             @endif
                         </button>
-<<<<<<< HEAD
-                        <div x-show="open" class="absolute right-0 top-6 bg-white dark:bg-[#121212] border border-[#e5e5e5] dark:border-[#262626] py-1 shadow-lg w-40 z-50 text-left px-2" x-cloak>
-=======
                         {{-- RTL: align dropdown to left edge (start); LTR: right edge (end) --}}
                         <div x-show="open"
                              class="absolute top-6 bg-white dark:bg-[#121212] border border-[#e5e5e5] dark:border-[#262626] py-1 shadow-lg w-44 z-50 text-left px-2
                                     {{ app()->getLocale() === 'ar' ? 'left-0' : 'right-0' }}"
                              x-cloak>
->>>>>>> fb37c74 (Fix)
                             <span class="block px-2 py-1 text-gray-400 font-bold truncate">{{ Auth::user()->name }}</span>
                             <hr class="border-gray-200 dark:border-[#262626] my-1">
                             <a href="{{ route('profile.index') }}" class="block px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-[#1e1e1e]">{{ __('Profile') }}</a>
                             @if(Auth::user()->hasRole('seller') && Auth::user()->sellerProfile?->status == 'approved')
-<<<<<<< HEAD
-                                <a href="/seller" class="block px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-[#1e1e1e] font-bold text-indigo-500">Seller Dashboard</a>
-                            @endif
-                            @if(Auth::user()->hasRole('super_admin'))
-                                <a href="/admin" class="block px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-[#1e1e1e] font-bold text-red-500">Admin Panel</a>
-=======
                                 <a href="/seller" class="block px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-[#1e1e1e] font-bold text-indigo-500">{{ __('Seller Dashboard') }}</a>
                             @endif
                             @if(Auth::user()->hasRole('super_admin'))
                                 <a href="/admin" class="block px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-[#1e1e1e] font-bold text-red-500">{{ __('Admin Panel') }}</a>
->>>>>>> fb37c74 (Fix)
                             @endif
                             <form action="{{ route('auth.logout') }}" method="POST" class="m-0">
                                 @csrf
@@ -254,8 +235,6 @@
 
     <!-- Main Content Area -->
     <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-<<<<<<< HEAD
-=======
         @auth
             @if(Auth::user()->hasRole('seller') && Auth::user()->sellerProfile?->status === 'pending')
                 <div class="mb-6 p-4 border-l-4 border-yellow-500 bg-yellow-50 dark:bg-yellow-950/20 text-yellow-800 dark:text-yellow-200 text-xs font-semibold tracking-wide uppercase flex items-center justify-between">
@@ -266,7 +245,6 @@
             @endif
         @endauth
         
->>>>>>> fb37c74 (Fix)
         {{ $slot }}
     </main>
 
@@ -276,11 +254,7 @@
             <div>
                 <h3 class="text-lg font-bold tracking-tight mb-4 select-none">Mar<span class="text-red-500">.</span></h3>
                 <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed max-w-sm">
-<<<<<<< HEAD
-                    A premium school project multi-vendor marketplace designed to replicate the sleek aesthetics and high-end visual experience of leading minimal brands.
-=======
                     {{ __('A premium school project multi-vendor marketplace designed to replicate the sleek aesthetics and high-end visual experience of leading minimal brands.') }}
->>>>>>> fb37c74 (Fix)
                 </p>
             </div>
             <div>
@@ -293,20 +267,6 @@
             </div>
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">{{ __('Sell with us') }}</h4>
-<<<<<<< HEAD
-                <form action="{{ route('seller.apply') }}" method="POST" class="space-y-3">
-                    @csrf
-                    <div>
-                        <input type="text" name="store_name" placeholder="{{ __('Store Name') }}" class="w-full bg-gray-50 dark:bg-[#151515] border border-gray-200 dark:border-[#262626] px-3 py-2 text-xs focus:outline-none focus:border-red-500 rounded-none" required>
-                    </div>
-                    <div>
-                        <textarea name="description" placeholder="{{ __('Store Description') }}" rows="2" class="w-full bg-gray-50 dark:bg-[#151515] border border-gray-200 dark:border-[#262626] px-3 py-2 text-xs focus:outline-none focus:border-red-500 rounded-none" required></textarea>
-                    </div>
-                    <button type="submit" class="w-full bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] py-2 text-xs font-bold tracking-widest uppercase hover:bg-red-500 dark:hover:bg-red-500 dark:hover:text-white transition-all duration-300 rounded-none">
-                        {{ __('Apply to Sell') }}
-                    </button>
-                </form>
-=======
                 <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
                     {{ __('Want to sell your curated vintage clothing or independent label products on Mar.? Set up a seller account during registration and submit your shop details for approval.') }}
                 </p>
@@ -319,7 +279,6 @@
                         {{ __('Already Registered') }}
                     </span>
                 @endguest
->>>>>>> fb37c74 (Fix)
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-[#e5e5e5] dark:border-[#262626] text-center text-[10px] text-gray-400 tracking-wider">
@@ -335,11 +294,7 @@
          }"
          x-init="
              @if(session('toast'))
-<<<<<<< HEAD
-                 message = '{{ session('toast.message') }}';
-=======
                  message = '{{ __(session('toast.message')) }}';
->>>>>>> fb37c74 (Fix)
                  type = '{{ session('toast.type') }}';
                  show = true;
                  setTimeout(() => show = false, 4000);
