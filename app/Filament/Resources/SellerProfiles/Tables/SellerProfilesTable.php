@@ -16,7 +16,7 @@ class SellerProfilesTable
         return $table
             ->columns([
                 TextColumn::make('user.name')
-                    ->label('Owner Name')
+                    ->label(__('Owner Name'))
                     ->searchable()
                     ->sortable()
                     ->weight('bold')
@@ -24,19 +24,19 @@ class SellerProfilesTable
                     ->icon('heroicon-m-user'),
 
                 TextColumn::make('store_name')
-                    ->label('Store Name')
+                    ->label(__('Store Name'))
                     ->searchable()
                     ->sortable()
                     ->weight('bold'),
 
                 TextColumn::make('store_slug')
-                    ->label('Store URL')
+                    ->label(__('Store URL'))
                     ->searchable()
                     ->prefix('/store/')
                     ->color('gray'),
 
                 TextColumn::make('status')
-                    ->label('Status')
+                    ->label(__('Status'))
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'approved' => 'success',
@@ -53,7 +53,7 @@ class SellerProfilesTable
                     ->sortable(),
 
                 TextColumn::make('created_at')
-                    ->label('Applied On')
+                    ->label(__('Applied On'))
                     ->since()
                     ->sortable(),
             ])

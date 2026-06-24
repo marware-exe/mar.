@@ -19,8 +19,13 @@ class ProfileController extends Controller
         $addresses = $user->addresses;
         $reviews = $user->reviews()->with('product')->get();
         $wishlist = $user->wishlistProducts;
+        
+        $reviewedProductIds = $reviews->pluck('product_id')->toArray();
+        $readyForReviewProducts = \App\Models\Product::whereHas('orderItems.order', function ($q) use ($user) {
+            $q->where('user_id', $user->id)->where('status', 'completed');
+        })->whereNotIn('id', $reviewedProductIds)->get();
 
-        return view('profile.index', compact('user', 'orders', 'addresses', 'reviews', 'wishlist'));
+        return view('profile.index', compact('user', 'orders', 'addresses', 'reviews', 'wishlist', 'readyForReviewProducts'));
     }
 
     public function update(Request $request)

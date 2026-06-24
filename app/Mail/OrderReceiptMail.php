@@ -27,7 +27,7 @@ class OrderReceiptMail extends Mailable implements ShouldQueue
     /**
      * Get the message envelope.
      */
-    public function getEnvelope(): Envelope
+    public function envelope(): Envelope
     {
         return new Envelope(
             subject: 'Your Order Receipt - Mar. (#' . $this->order->tracking_number . ')',
@@ -37,7 +37,7 @@ class OrderReceiptMail extends Mailable implements ShouldQueue
     /**
      * Get the message content definition.
      */
-    public function getContent(): Content
+    public function content(): Content
     {
         return new Content(
             markdown: 'emails.order-receipt',

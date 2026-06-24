@@ -44,7 +44,7 @@ class AuthController extends Controller
                     'expires_at' => Carbon::now()->addMinutes(15),
                 ]);
 
-                Mail::to($user->email)->queue(new VerificationCodeMail($code));
+                Mail::to($user->email)->send(new \App\Mail\VerificationCodeEmail($code));
 
                 return redirect()->route('auth.verify')
                     ->with('email', $user->email)
@@ -114,7 +114,7 @@ class AuthController extends Controller
             'expires_at' => Carbon::now()->addMinutes(15),
         ]);
 
-        Mail::to($user->email)->queue(new VerificationCodeMail($code));
+        Mail::to($user->email)->send(new \App\Mail\VerificationCodeEmail($code));
 
         return redirect()->route('auth.verify')
             ->with('email', $user->email)
@@ -198,7 +198,7 @@ class AuthController extends Controller
             'expires_at' => Carbon::now()->addMinutes(15),
         ]);
 
-        Mail::to($request->email)->queue(new PasswordResetCodeMail($code));
+        Mail::to($request->email)->send(new PasswordResetCodeMail($code));
 
         return redirect()->route('auth.reset-password')
             ->with('email', $request->email)

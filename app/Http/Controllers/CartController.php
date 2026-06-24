@@ -49,6 +49,12 @@ class CartController extends Controller
         $quantity = $request->input('quantity', 1);
 
         if ($product->stock < $quantity) {
+            if ($request->wantsJson()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => __('Not enough stock available.')
+                ], 400);
+            }
             return back()->with('toast', [
                 'type' => 'error',
                 'message' => __('Not enough stock available.'),
@@ -60,6 +66,12 @@ class CartController extends Controller
         if (isset($cart[$product->id])) {
             $newQty = $cart[$product->id]['quantity'] + $quantity;
             if ($product->stock < $newQty) {
+                if ($request->wantsJson()) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => __('Cannot add more. Not enough stock available.')
+                    ], 400);
+                }
                 return back()->with('toast', [
                     'type' => 'error',
                     'message' => __('Cannot add more. Not enough stock available.'),
@@ -73,6 +85,14 @@ class CartController extends Controller
         }
 
         session(['cart' => $cart]);
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => __('Product added to cart!'),
+                'cartCount' => collect($cart)->sum('quantity')
+            ]);
+        }
 
         return back()->with('toast', [
             'type' => 'success',

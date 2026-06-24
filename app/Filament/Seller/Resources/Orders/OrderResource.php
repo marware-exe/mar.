@@ -18,6 +18,21 @@ class OrderResource extends Resource
 {
     protected static ?string $model = Order::class;
 
+    public static function getModelLabel(): string
+    {
+        return __('Order');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Orders');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Orders');
+    }
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
     protected static ?string $navigationLabel = 'My Orders';
@@ -41,6 +56,16 @@ class OrderResource extends Resource
     public static function getRelations(): array
     {
         return [];
+    }
+
+    public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder
+    {
+        $sellerProfileId = auth()->user()->sellerProfile?->id;
+
+        return parent::getEloquentQuery()
+            ->whereHas('items.product', function ($query) use ($sellerProfileId) {
+                $query->where('seller_profile_id', $sellerProfileId);
+            });
     }
 
     public static function getPages(): array

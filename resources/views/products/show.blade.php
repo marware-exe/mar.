@@ -112,11 +112,38 @@
                 <!-- Add to Cart Form -->
                 <div class="pt-6 border-t border-[#e5e5e5] dark:border-[#262626]">
                     @if($product->stock > 0)
-                        <form action="{{ route('cart.add', $product) }}" method="POST" class="space-y-4">
-                            @csrf
+                        <form x-data="{ loading: false, qty: 1 }"
+                              @submit.prevent="
+                                  loading = true;
+                                  fetch('{{ route('cart.add', $product) }}', {
+                                      method: 'POST',
+                                      headers: {
+                                          'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                          'Accept': 'application/json',
+                                          'Content-Type': 'application/json'
+                                      },
+                                      body: JSON.stringify({ quantity: qty })
+                                  })
+                                  .then(res => res.json().then(data => ({status: res.status, body: data})))
+                                  .then(response => {
+                                      loading = false;
+                                      if (response.status === 200) {
+                                          window.dispatchEvent(new CustomEvent('cart-updated', { detail: { count: response.body.cartCount } }));
+                                          window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: response.body.message, type: 'success' } }));
+                                      } else {
+                                          window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: response.body.message, type: 'error' } }));
+                                      }
+                                  })
+                                  .catch(error => {
+                                      loading = false;
+                                      window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: '{{ __('An error occurred') }}', type: 'error' } }));
+                                  });
+                              "
+                              class="space-y-4">
+                            
                             <div class="flex items-center space-x-4">
                                 <label for="quantity" class="text-[10px] font-bold uppercase tracking-widest text-gray-400">{{ __('Quantity') }}</label>
-                                <div class="relative w-20" x-data="{ qty: 1 }">
+                                <div class="relative w-20">
                                     <select name="quantity" id="quantity" x-model="qty" class="w-full bg-gray-50 dark:bg-[#151515] border border-gray-200 dark:border-[#262626] pl-3 pr-8 py-2 text-xs focus:outline-none focus:border-red-500 rounded-none appearance-none font-bold">
                                         @for($i = 1; $i <= min($product->stock, 10); $i++)
                                             <option value="{{ $i }}">{{ $i }}</option>
@@ -129,8 +156,13 @@
                                 <span class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">({{ $product->stock }} {{ __('left in stock') }})</span>
                             </div>
 
-                            <button type="submit" class="w-full bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] py-3.5 text-xs font-bold tracking-widest uppercase hover:bg-red-500 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-300 rounded-none">
-                                {{ __('Add to Cart') }}
+                            <button type="submit" :disabled="loading" class="w-full bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] py-3.5 text-xs font-bold tracking-widest uppercase hover:bg-red-500 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-300 rounded-none disabled:opacity-50 flex items-center justify-center space-x-2">
+                                <span x-show="!loading">{{ __('Add to Cart') }}</span>
+                                <span x-show="loading" x-cloak>{{ __('Adding...') }}</span>
+                                <svg x-show="loading" class="w-4 h-4 animate-spin ml-2" x-cloak xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
                             </button>
                         </form>
                     @else

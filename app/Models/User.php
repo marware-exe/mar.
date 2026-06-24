@@ -9,10 +9,11 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 #[Fillable(['name', 'email', 'password', 'phone'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements \Spatie\MediaLibrary\HasMedia, \Filament\Models\Contracts\FilamentUser
+class User extends Authenticatable implements MustVerifyEmail, \Spatie\MediaLibrary\HasMedia, \Filament\Models\Contracts\FilamentUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, \Spatie\Permission\Traits\HasRoles, \Spatie\MediaLibrary\InteractsWithMedia;
@@ -64,7 +65,7 @@ class User extends Authenticatable implements \Spatie\MediaLibrary\HasMedia, \Fi
     public function canAccessPanel(\Filament\Panel $panel): bool
     {
         if ($panel->getId() === 'admin') {
-            return $this->hasRole('super_admin');
+            return $this->hasRole('admin');
         }
 
         if ($panel->getId() === 'seller') {

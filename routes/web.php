@@ -64,3 +64,19 @@ Route::middleware('auth')->group(function () {
 // Order Tracking (Supports guest & logged-in via tracking number)
 Route::get('/orders/track', [ProfileController::class, 'trackOrderForm'])->name('orders.track.form');
 Route::get('/orders/track/{tracking_number}', [ProfileController::class, 'trackOrder'])->name('orders.track');
+
+//mail
+use Illuminate\Support\Facades\Mail;
+
+Route::get('/test-email', function () {
+    Mail::raw('Laravel SMTP is working!', function ($message) {
+        $message->to('parkmicha443@gmail.com')
+                ->subject('SMTP Test');
+    });
+
+    return 'Email sent!';
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    //
+});

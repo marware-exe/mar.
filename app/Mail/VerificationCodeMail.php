@@ -26,7 +26,7 @@ class VerificationCodeMail extends Mailable implements ShouldQueue
     /**
      * Get the message envelope.
      */
-    public function getEnvelope(): Envelope
+    public function envelope(): Envelope
     {
         return new Envelope(
             subject: 'Your Verification Code - Mar.',
@@ -36,7 +36,7 @@ class VerificationCodeMail extends Mailable implements ShouldQueue
     /**
      * Get the message content definition.
      */
-    public function getContent(): Content
+    public function content(): Content
     {
         return new Content(
             markdown: 'emails.verification-code',

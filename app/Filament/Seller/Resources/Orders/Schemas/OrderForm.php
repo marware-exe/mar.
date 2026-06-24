@@ -20,15 +20,20 @@ class OrderForm
                     ->icon('heroicon-o-shopping-bag')
                     ->columns(2)
                     ->schema([
-                        TextInput::make('total_price')
-                            ->label('Total Price (MAD)')
-                            ->required()
-                            ->numeric()
-                            ->suffix('MAD')
-                            ->prefix(null),
+                        \Filament\Forms\Components\Placeholder::make('seller_total')
+                            ->label(__('Total (MAD)'))
+                            ->content(function ($record) {
+                                if (! $record) return '0.00 MAD';
+                                $sellerProfileId = auth()->user()->sellerProfile?->id;
+                                $total = $record->items()
+                                    ->whereHas('product', fn($q) => $q->where('seller_profile_id', $sellerProfileId))
+                                    ->get()
+                                    ->sum(fn($item) => $item->quantity * $item->price);
+                                return number_format($total, 2) . ' MAD';
+                            }),
 
                         Select::make('status')
-                            ->label('Order Status')
+                            ->label(__('Order Status'))
                             ->required()
                             ->options([
                                 'Order Placed'     => 'Order Placed',
@@ -41,13 +46,13 @@ class OrderForm
                             ->native(false),
 
                         TextInput::make('tracking_number')
-                            ->label('Tracking Number')
+                            ->label(__('Tracking Number'))
                             ->required()
                             ->readOnly()
                             ->helperText('Auto-generated, do not edit.'),
 
                         Select::make('payment_status')
-                            ->label('Payment Status')
+                            ->label(__('Payment Status'))
                             ->required()
                             ->options([
                                 'pending' => 'Pending',
@@ -63,10 +68,36 @@ class OrderForm
                     ->icon('heroicon-o-map-pin')
                     ->schema([
                         Textarea::make('shipping_address')
-                            ->label('Shipping Address')
+                            ->label(__('Shipping Address'))
                             ->required()
                             ->columnSpanFull()
                             ->rows(3),
+                    ]),
+
+                Section::make('Items')
+                    ->description('Items you sold in this order.')
+                    ->icon('heroicon-o-bars-4')
+                    ->schema([
+                        \Filament\Forms\Components\Repeater::make('items')
+                            ->label(__('Items'))
+                            ->relationship('items', fn ($query) => $query->whereHas('product', fn($q) => $q->where('seller_profile_id', auth()->user()->sellerProfile?->id)))
+                            ->schema([
+                                \Filament\Forms\Components\Select::make('product_id')
+                                    ->label(__('Product'))
+                                    ->relationship('product', 'name')
+                                    ->disabled(),
+                                \Filament\Forms\Components\TextInput::make('quantity')
+                                    ->label(__('Quantity'))
+                                    ->disabled(),
+                                \Filament\Forms\Components\TextInput::make('price')
+                                    ->label(__('Price (MAD)'))
+                                    ->disabled(),
+                            ])
+                            ->disableItemCreation()
+                            ->disableItemDeletion()
+                            ->disableItemMovement()
+                            ->columns(3)
+                            ->columnSpanFull(),
                     ]),
             ]);
     }

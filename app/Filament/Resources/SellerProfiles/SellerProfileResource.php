@@ -18,6 +18,21 @@ class SellerProfileResource extends Resource
 {
     protected static ?string $model = SellerProfile::class;
 
+    public static function getModelLabel(): string
+    {
+        return __('Seller Profile');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Seller Profiles');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Seller Profiles');
+    }
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     public static function form(Schema $schema): Schema

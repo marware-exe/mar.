@@ -18,28 +18,35 @@ class OrdersTable
         return $table
             ->columns([
                 TextColumn::make('id')
-                    ->label('Order #')
+                    ->label(__('Order #'))
                     ->prefix('#')
                     ->sortable()
                     ->weight('bold')
                     ->searchable(),
 
                 TextColumn::make('user.name')
-                    ->label('Customer')
+                    ->label(__('Customer'))
                     ->default('Guest')
                     ->searchable()
                     ->icon('heroicon-m-user-circle')
                     ->description(fn ($record) => $record->guest_email ?? $record->user?->email),
 
-                TextColumn::make('total_price')
-                    ->label('Total (MAD)')
+                TextColumn::make('seller_total')
+                    ->label(__('Total (MAD)'))
+                    ->state(function ($record) {
+                        $sellerProfileId = auth()->user()->sellerProfile?->id;
+                        return $record->items()
+                            ->whereHas('product', fn($q) => $q->where('seller_profile_id', $sellerProfileId))
+                            ->get()
+                            ->sum(fn($item) => $item->quantity * $item->price);
+                    })
                     ->formatStateUsing(fn ($state) => number_format($state, 2) . ' MAD')
-                    ->sortable()
+                    ->sortable(false)
                     ->weight('bold')
                     ->color('success'),
 
                 TextColumn::make('status')
-                    ->label('Status')
+                    ->label(__('Status'))
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'Order Placed'      => 'info',
@@ -61,7 +68,7 @@ class OrdersTable
                     ->sortable(),
 
                 TextColumn::make('payment_status')
-                    ->label('Payment')
+                    ->label(__('Payment'))
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'paid'    => 'success',
@@ -72,14 +79,14 @@ class OrdersTable
                     ->formatStateUsing(fn ($state) => ucfirst($state)),
 
                 TextColumn::make('tracking_number')
-                    ->label('Tracking #')
+                    ->label(__('Tracking #'))
                     ->searchable()
                     ->copyable()
                     ->copyMessage('Tracking number copied!')
                     ->icon('heroicon-m-identification'),
 
                 TextColumn::make('created_at')
-                    ->label('Ordered On')
+                    ->label(__('Ordered On'))
                     ->dateTime('d M Y, H:i')
                     ->sortable()
                     ->since()
@@ -97,7 +104,7 @@ class OrdersTable
                     ]),
 
                 SelectFilter::make('payment_status')
-                    ->label('Payment Status')
+                    ->label(__('Payment Status'))
                     ->options([
                         'pending' => 'Pending',
                         'paid'    => 'Paid',

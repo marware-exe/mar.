@@ -21,14 +21,14 @@ class SellerProfileForm
                     ->columns(2)
                     ->schema([
                         Select::make('user_id')
-                            ->label('Account Owner')
+                            ->label(__('Account Owner'))
                             ->required()
                             ->options(User::all()->pluck('name', 'id'))
                             ->searchable()
                             ->native(false),
 
                         Select::make('status')
-                            ->label('Application Status')
+                            ->label(__('Application Status'))
                             ->required()
                             ->options([
                                 'pending'  => 'Pending',
@@ -40,16 +40,16 @@ class SellerProfileForm
                             ->helperText('Approve or reject this seller application.'),
 
                         TextInput::make('store_name')
-                            ->label('Store Name')
+                            ->label(__('Store Name'))
                             ->required(),
 
                         TextInput::make('store_slug')
-                            ->label('Store URL Slug')
+                            ->label(__('Store URL Slug'))
                             ->required()
                             ->helperText('e.g. "vintage-club" → /store/vintage-club'),
 
                         Textarea::make('description')
-                            ->label('Store Description')
+                            ->label(__('Store Description'))
                             ->rows(3)
                             ->columnSpan(2),
                     ]),

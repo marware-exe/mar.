@@ -25,7 +25,7 @@ class ProductForm
                     ->columns(2)
                     ->schema([
                         TextInput::make('name')
-                            ->label('Product Name')
+                            ->label(__('Product Name'))
                             ->required()
                             ->live(onBlur: true)
                             ->afterStateUpdated(fn ($state, callable $set) =>
@@ -34,39 +34,39 @@ class ProductForm
                             ->columnSpan(2),
 
                         TextInput::make('slug')
-                            ->label('URL Slug')
+                            ->label(__('URL Slug'))
                             ->required()
                             ->helperText('Auto-generated from name. Only change if needed.'),
 
                         TextInput::make('brand')
-                            ->label('Brand')
+                            ->label(__('Brand'))
                             ->required(),
 
                         Select::make('category_id')
-                            ->label('Category')
+                            ->label(__('Category'))
                             ->required()
                             ->options(Category::all()->pluck('name', 'id'))
                             ->searchable()
                             ->native(false),
 
                         TextInput::make('tags')
-                            ->label('Tags')
+                            ->label(__('Tags'))
                             ->helperText('Comma-separated, e.g. vintage,summer,sale')
                             ->columnSpan(2),
 
                         Textarea::make('description')
-                            ->label('Description (English)')
+                            ->label(__('Description (English)'))
                             ->required()
                             ->rows(3)
                             ->columnSpan(2),
 
                         Textarea::make('description_fr')
-                            ->label('Description (French)')
+                            ->label(__('Description (French)'))
                             ->rows(3)
                             ->columnSpan(2),
 
                         Textarea::make('description_ar')
-                            ->label('Description (Arabic)')
+                            ->label(__('Description (Arabic)'))
                             ->rows(3)
                             ->columnSpan(2),
                     ]),
@@ -77,21 +77,21 @@ class ProductForm
                     ->columns(3)
                     ->schema([
                         TextInput::make('price')
-                            ->label('Price')
+                            ->label(__('Price'))
                             ->required()
                             ->numeric()
                             ->suffix('MAD')
                             ->minValue(0),
 
                         TextInput::make('compare_at_price')
-                            ->label('Compare-at Price')
+                            ->label(__('Compare-at Price'))
                             ->numeric()
                             ->suffix('MAD')
                             ->helperText('Original price (shows as strikethrough).')
                             ->minValue(0),
 
                         TextInput::make('stock')
-                            ->label('Stock Quantity')
+                            ->label(__('Stock Quantity'))
                             ->required()
                             ->numeric()
                             ->default(0)
@@ -104,16 +104,16 @@ class ProductForm
                     ->columns(3)
                     ->schema([
                         Toggle::make('is_active')
-                            ->label('Active (Visible in store)')
+                            ->label(__('Active (Visible in store)'))
                             ->required()
                             ->default(true),
 
                         Toggle::make('is_featured')
-                            ->label('Featured')
+                            ->label(__('Featured'))
                             ->required(),
 
                         Toggle::make('is_new_arrival')
-                            ->label('New Arrival')
+                            ->label(__('New Arrival'))
                             ->required(),
                     ]),
 
@@ -122,7 +122,7 @@ class ProductForm
                     ->icon('heroicon-o-photo')
                     ->schema([
                         SpatieMediaLibraryFileUpload::make('gallery')
-                            ->label('Gallery Images')
+                            ->label(__('Gallery Images'))
                             ->collection('gallery')
                             ->multiple()
                             ->reorderable()

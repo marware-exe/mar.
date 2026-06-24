@@ -74,13 +74,44 @@
             </div>
 
             <!-- Quick Add to Cart Button -->
-            <form action="{{ route('cart.add', $product) }}" method="POST" class="m-0">
-                @csrf
-                <button type="submit" class="p-1.5 bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] hover:bg-red-500 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-200 focus:outline-none" title="Quick Add to Cart">
+            <form x-data="{ loading: false }" 
+                  @submit.prevent="
+                      loading = true;
+                      fetch('{{ route('cart.add', $product) }}', {
+                          method: 'POST',
+                          headers: {
+                              'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                              'Accept': 'application/json',
+                              'Content-Type': 'application/json'
+                          },
+                          body: JSON.stringify({ quantity: 1 })
+                      })
+                      .then(res => res.json().then(data => ({status: res.status, body: data})))
+                      .then(response => {
+                          loading = false;
+                          if (response.status === 200) {
+                              window.dispatchEvent(new CustomEvent('cart-updated', { detail: { count: response.body.cartCount } }));
+                              window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: response.body.message, type: 'success' } }));
+                          } else {
+                              window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: response.body.message, type: 'error' } }));
+                          }
+                      })
+                      .catch(error => {
+                          loading = false;
+                          window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: '{{ __('An error occurred') }}', type: 'error' } }));
+                      });
+                  " 
+                  class="m-0">
+                <button type="submit" :disabled="loading" class="p-1.5 bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] hover:bg-red-500 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-200 focus:outline-none disabled:opacity-50" title="Quick Add to Cart">
                     <!-- Cart + Plus SVG -->
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg x-show="!loading" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m-2-2h4"></path>
+                    </svg>
+                    <!-- Spinner -->
+                    <svg x-show="loading" class="w-4 h-4 animate-spin" x-cloak xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
                 </button>
             </form>

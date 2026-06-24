@@ -236,6 +236,33 @@
 
                 <!-- Tab: Reviews -->
                 <div x-show="activeTab === 'reviews'" class="space-y-4" x-cloak>
+                    <!-- Items Ready for Review -->
+                    @if($readyForReviewProducts->isNotEmpty())
+                        <div class="mb-8">
+                            <h3 class="text-sm font-bold uppercase tracking-tight mb-4 border-b border-[#e5e5e5] dark:border-[#262626] pb-2">{{ __('Items ready for review') }} ({{ $readyForReviewProducts->count() }})</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                @foreach($readyForReviewProducts as $product)
+                                    <div class="border border-[#e5e5e5] dark:border-[#262626] p-4 bg-gray-50/10 flex items-center gap-4">
+                                        @if($product->hasMedia('gallery'))
+                                            <img src="{{ $product->getFirstMediaUrl('gallery') }}" class="w-16 h-16 object-cover border border-[#e5e5e5] dark:border-[#262626]">
+                                        @else
+                                            <div class="w-16 h-16 bg-gray-200 dark:bg-gray-800 flex items-center justify-center">
+                                                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                            </div>
+                                        @endif
+                                        <div class="flex-grow">
+                                            <h4 class="text-xs font-bold uppercase tracking-tight mb-2">
+                                                <a href="{{ route('products.show', $product) }}" class="hover:text-red-500 transition-colors">{{ $product->name }}</a>
+                                            </h4>
+                                            <a href="{{ route('products.show', $product) }}" class="inline-block text-[10px] bg-red-500 text-white px-3 py-1.5 uppercase font-bold tracking-wider hover:bg-red-600 transition-colors">{{ __('Write a review') }}</a>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    <h3 class="text-sm font-bold uppercase tracking-tight mb-4 border-b border-[#e5e5e5] dark:border-[#262626] pb-2">{{ __('Reviews Written') }}</h3>
                     @forelse($reviews as $rev)
                         <div class="border border-[#e5e5e5] dark:border-[#262626] p-4 bg-gray-50/10">
                             <h4 class="text-xs font-bold uppercase tracking-tight mb-1">

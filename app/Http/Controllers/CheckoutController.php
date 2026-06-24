@@ -136,7 +136,7 @@ class CheckoutController extends Controller
 
         // Queue order email
         $recipientEmail = Auth::check() ? Auth::user()->email : $request->email;
-        Mail::to($recipientEmail)->queue(new OrderReceiptMail($order));
+        Mail::to($recipientEmail)->send(new \App\Mail\OrderReceiptEmail($order));
 
         // Clear Cart
         session()->forget('cart');

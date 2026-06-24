@@ -9,7 +9,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class PasswordResetCodeMail extends Mailable implements ShouldQueue
+class PasswordResetCodeMail extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -26,17 +26,17 @@ class PasswordResetCodeMail extends Mailable implements ShouldQueue
     /**
      * Get the message envelope.
      */
-    public function getEnvelope(): Envelope
+    public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Password Reset Code - Mar.',
+            subject: __('Your Password Reset Code - Mar.'),
         );
     }
 
     /**
      * Get the message content definition.
      */
-    public function getContent(): Content
+    public function content(): Content
     {
         return new Content(
             markdown: 'emails.password-reset-code',

@@ -19,34 +19,34 @@ class ProductsTable
         return $table
             ->columns([
                 ImageColumn::make('media')
-                    ->label('Photo')
+                    ->label(__('Photo'))
                     ->getStateUsing(fn ($record) => $record->getFirstMediaUrl('gallery'))
                     ->circular(false)
                     ->width(56)
                     ->height(56),
 
                 TextColumn::make('name')
-                    ->label('Product')
+                    ->label(__('Product'))
                     ->searchable()
                     ->sortable()
                     ->weight('bold')
                     ->description(fn ($record) => $record->brand),
 
                 TextColumn::make('sellerProfile.store_name')
-                    ->label('Seller')
+                    ->label(__('Seller'))
                     ->badge()
                     ->color('primary')
                     ->sortable()
                     ->searchable(),
 
                 TextColumn::make('category.name')
-                    ->label('Category')
+                    ->label(__('Category'))
                     ->badge()
                     ->color('gray')
                     ->sortable(),
 
                 TextColumn::make('price')
-                    ->label('Price (MAD)')
+                    ->label(__('Price (MAD)'))
                     ->formatStateUsing(fn ($state) => number_format($state, 2) . ' MAD')
                     ->sortable()
                     ->weight('bold')
@@ -57,7 +57,7 @@ class ProductsTable
                     ),
 
                 TextColumn::make('stock')
-                    ->label('Stock')
+                    ->label(__('Stock'))
                     ->numeric()
                     ->sortable()
                     ->badge()
@@ -68,7 +68,7 @@ class ProductsTable
                     }),
 
                 IconColumn::make('is_active')
-                    ->label('Active')
+                    ->label(__('Active'))
                     ->boolean()
                     ->trueIcon('heroicon-m-check-circle')
                     ->falseIcon('heroicon-m-x-circle')
@@ -76,7 +76,7 @@ class ProductsTable
                     ->falseColor('danger'),
 
                 IconColumn::make('is_featured')
-                    ->label('Featured')
+                    ->label(__('Featured'))
                     ->boolean()
                     ->trueIcon('heroicon-m-star')
                     ->falseIcon('heroicon-m-star')
@@ -84,7 +84,7 @@ class ProductsTable
                     ->falseColor('gray'),
 
                 TextColumn::make('created_at')
-                    ->label('Added')
+                    ->label(__('Added'))
                     ->since()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -93,17 +93,17 @@ class ProductsTable
             ->filters([
                 SelectFilter::make('category')
                     ->relationship('category', 'name')
-                    ->label('Category'),
+                    ->label(__('Category')),
 
                 SelectFilter::make('sellerProfile')
                     ->relationship('sellerProfile', 'store_name')
-                    ->label('Seller'),
+                    ->label(__('Seller')),
 
                 TernaryFilter::make('is_active')
-                    ->label('Active'),
+                    ->label(__('Active')),
 
                 TernaryFilter::make('is_featured')
-                    ->label('Featured'),
+                    ->label(__('Featured')),
             ])
             ->recordActions([
                 EditAction::make()->icon('heroicon-m-pencil-square'),

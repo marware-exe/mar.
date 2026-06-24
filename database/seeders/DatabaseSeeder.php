@@ -19,13 +19,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Create Roles
-        $adminRole = Role::create(['name' => 'super_admin']);
+        $adminRole = Role::create(['name' => 'admin']);
         $sellerRole = Role::create(['name' => 'seller']);
         $customerRole = Role::create(['name' => 'customer']);
 
         // 2. Create Admin
         $admin = User::create([
-            'name' => 'Super Admin',
+            'name' => 'Admin',
             'email' => 'admin@mar.com',
             'email_verified_at' => now(),
             'password' => bcrypt('password'),
