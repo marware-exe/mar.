@@ -55,6 +55,16 @@ class Product extends Model implements HasMedia
         return $this->belongsToMany(User::class, 'wishlists')->withTimestamps();
     }
 
+    public function stockSubscriptions()
+    {
+        return $this->hasMany(StockSubscription::class);
+    }
+
+    public function pendingStockSubscriptions()
+    {
+        return $this->hasMany(StockSubscription::class)->whereNull('notified_at');
+    }
+
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('gallery');

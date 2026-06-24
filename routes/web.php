@@ -29,6 +29,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('auth.logout');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+Route::post('/products/{product}/subscribe', [\App\Http\Controllers\StockSubscriptionController::class, 'store'])->name('products.subscribe');
 
 // Wishlist
 Route::get('/wishlist', [ProductController::class, 'wishlistIndex'])->name('wishlist.index');
@@ -39,6 +40,7 @@ Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
 Route::post('/cart/update/{productId}', [CartController::class, 'update'])->name('cart.update');
 Route::post('/cart/remove/{productId}', [CartController::class, 'remove'])->name('cart.remove');
+Route::post('/cart/promo/apply', [CartController::class, 'applyPromo'])->name('cart.promo.apply');
 
 // Checkout
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');

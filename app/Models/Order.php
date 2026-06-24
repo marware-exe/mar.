@@ -7,9 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 
 #[Fillable([
-    'user_id', 'guest_email', 'guest_name', 'total_price', 
-    'status', 'tracking_number', 'payment_method', 
-    'payment_status', 'shipping_address'
+    'user_id',
+    'guest_email',
+    'guest_name',
+    'total_price',
+    'status',
+    'tracking_number',
+    'payment_method',
+    'payment_status',
+    'shipping_address',
+    'promo_code_id',
+    'discount_amount',
 ])]
 class Order extends Model
 {
@@ -31,5 +39,10 @@ class Order extends Model
     public function items()
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function promoCode()
+    {
+        return $this->belongsTo(PromoCode::class);
     }
 }

@@ -12,6 +12,46 @@
              postal_code: '',
              country: 'Morocco',
              paymentMethod: 'Direct Payment',
+             promoCode: '',
+             discountPercentage: 0,
+             promoLoading: false,
+             promoError: '',
+             promoSuccess: '',
+             subtotal: {{ $total }},
+             get total() {
+                 return this.subtotal - (this.subtotal * this.discountPercentage / 100);
+             },
+             applyPromo() {
+                 if(!this.promoCode) return;
+                 this.promoLoading = true;
+                 this.promoError = '';
+                 this.promoSuccess = '';
+                 fetch('{{ route('cart.promo.apply') }}', {
+                     method: 'POST',
+                     headers: {
+                         'Content-Type': 'application/json',
+                         'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                         'Accept': 'application/json'
+                     },
+                     body: JSON.stringify({ code: this.promoCode })
+                 })
+                 .then(res => res.json().then(data => ({status: res.status, body: data})))
+                 .then(response => {
+                     this.promoLoading = false;
+                     if(response.status === 200) {
+                         this.discountPercentage = response.body.discount_percentage;
+                         this.promoSuccess = response.body.message;
+                         window.dispatchEvent(new CustomEvent('show-toast', { detail: { message: response.body.message, type: 'success' } }));
+                     } else {
+                         this.promoError = response.body.message;
+                         this.discountPercentage = 0;
+                     }
+                 })
+                 .catch(() => {
+                     this.promoLoading = false;
+                     this.promoError = '{{ __('An error occurred') }}';
+                 });
+             },
              selectAddress(addr) {
                  this.address_line1 = addr.address_line1;
                  this.address_line2 = addr.address_line2 || '';
@@ -53,6 +93,7 @@
                 <form id="checkout-form" action="{{ route('checkout.process') }}" method="POST" class="space-y-4">
                     @csrf
                     <input type="hidden" name="payment_method" :value="paymentMethod">
+                    <input type="hidden" name="promo_code" :value="discountPercentage > 0 ? promoCode : ''">
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -144,9 +185,27 @@
                     </div>
 
                     <div class="space-y-3 text-xs border-t border-[#e5e5e5] dark:border-[#262626] pt-4">
+                        <!-- Promo Code Input -->
+                        <div class="mb-4">
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-gray-400 mb-2">{{ __('Promo Code') }}</label>
+                            <div class="flex space-x-2">
+                                <input type="text" x-model="promoCode" placeholder="{{ __('Enter code') }}" class="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-[#262626] px-3 py-2 text-xs focus:outline-none focus:border-red-500 rounded-none uppercase">
+                                <button type="button" @click="applyPromo" :disabled="promoLoading || discountPercentage > 0" class="bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] px-4 py-2 text-[10px] font-bold tracking-widest uppercase hover:bg-red-500 transition-colors duration-300 disabled:opacity-50">
+                                    <span x-show="!promoLoading">{{ __('Apply') }}</span>
+                                    <span x-show="promoLoading" x-cloak>...</span>
+                                </button>
+                            </div>
+                            <p x-show="promoError" x-text="promoError" class="text-[10px] text-red-500 mt-1 uppercase" x-cloak></p>
+                            <p x-show="promoSuccess" x-text="promoSuccess" class="text-[10px] text-green-500 mt-1 uppercase" x-cloak></p>
+                        </div>
+
                         <div class="flex justify-between">
                             <span class="text-gray-500">{{ __('Subtotal') }}</span>
-                            <span class="font-bold text-[#1a1a1a] dark:text-[#f3f3f3]">{{ number_format($total, 2) }} MAD</span>
+                            <span class="font-bold text-[#1a1a1a] dark:text-[#f3f3f3]" x-text="subtotal.toFixed(2) + ' MAD'"></span>
+                        </div>
+                        <div class="flex justify-between text-red-500" x-show="discountPercentage > 0" x-cloak>
+                            <span class="uppercase tracking-wider font-bold">{{ __('Discount') }} (<span x-text="discountPercentage"></span>%)</span>
+                            <span class="font-bold">-<span x-text="(subtotal * discountPercentage / 100).toFixed(2)"></span> MAD</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-500">{{ __('Shipping') }}</span>
@@ -155,7 +214,7 @@
                         <hr class="border-gray-200 dark:border-[#262626]">
                         <div class="flex justify-between text-sm">
                             <span class="font-bold uppercase tracking-widest text-gray-500">{{ __('Total') }}</span>
-                            <span class="font-extrabold text-lg text-[#1a1a1a] dark:text-[#f3f3f3]">{{ number_format($total, 2) }} MAD</span>
+                            <span class="font-extrabold text-lg text-[#1a1a1a] dark:text-[#f3f3f3]" x-text="total.toFixed(2) + ' MAD'"></span>
                         </div>
                     </div>
                 </div>

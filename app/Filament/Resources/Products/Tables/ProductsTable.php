@@ -67,6 +67,13 @@ class ProductsTable
                         default       => 'success',
                     }),
 
+                TextColumn::make('pending_stock_subscriptions_count')
+                    ->counts('pendingStockSubscriptions')
+                    ->label(__('Subscribers'))
+                    ->badge()
+                    ->formatStateUsing(fn ($state) => $state . ' ' . __('waiting'))
+                    ->color(fn ($state) => $state > 0 ? 'warning' : 'gray'),
+
                 IconColumn::make('is_active')
                     ->label(__('Active'))
                     ->boolean()

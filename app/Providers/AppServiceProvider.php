@@ -20,5 +20,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         \Illuminate\Support\Facades\Blade::component('layouts.app', 'app-layout');
+        \App\Models\Product::observe(\App\Observers\ProductObserver::class);
     }
 }

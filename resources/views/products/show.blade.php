@@ -166,9 +166,33 @@
                             </button>
                         </form>
                     @else
-                        <div class="p-3 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-xs font-bold text-center uppercase tracking-wider">
-                            {{ __('Sold Out') }}
-                        </div>
+                        @php
+                            $isSubscribed = false;
+                            if (Auth::check()) {
+                                $isSubscribed = \App\Models\StockSubscription::where('product_id', $product->id)
+                                    ->where('email', Auth::user()->email)
+                                    ->whereNull('notified_at')
+                                    ->exists();
+                            }
+                        @endphp
+                        
+                        @if($isSubscribed)
+                            <div class="p-3 bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 text-green-600 dark:text-green-400 text-xs font-bold text-center uppercase tracking-wider">
+                                {{ __("You'll be notified when restocked") }}
+                            </div>
+                        @else
+                            <div class="p-4 bg-gray-50 dark:bg-[#151515] border border-gray-200 dark:border-[#262626]">
+                                <h4 class="text-[10px] font-bold uppercase tracking-widest text-red-500 mb-3">{{ __('Sold Out') }}</h4>
+                                <p class="text-[11px] text-gray-500 mb-4">{{ __('Get notified when this item is back in stock.') }}</p>
+                                <form action="{{ route('products.subscribe', $product) }}" method="POST" class="flex flex-col space-y-3">
+                                    @csrf
+                                    <input type="email" name="email" value="{{ Auth::check() ? Auth::user()->email : '' }}" required placeholder="{{ __('Your email address') }}" class="w-full bg-white dark:bg-[#121212] border border-gray-200 dark:border-[#262626] px-3 py-2 text-xs focus:outline-none focus:border-red-500 rounded-none">
+                                    <button type="submit" class="w-full bg-[#1a1a1a] text-white dark:bg-[#f3f3f3] dark:text-[#1a1a1a] py-2.5 text-[10px] font-bold tracking-widest uppercase hover:bg-red-500 dark:hover:bg-red-500 dark:hover:text-white transition-colors duration-300 rounded-none">
+                                        {{ __('Notify me when back in stock') }}
+                                    </button>
+                                </form>
+                            </div>
+                        @endif
                     @endif
                 </div>
 
