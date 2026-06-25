@@ -149,4 +149,35 @@ class CartController extends Controller
             'message' => __('Item removed from cart.'),
         ]);
     }
+
+    public function applyPromo(Request $request)
+    {
+        $request->validate([
+            'code' => 'required|string',
+        ]);
+
+        $promo = \App\Models\PromoCode::where('code', $request->code)
+            ->where('is_active', true)
+            ->where(function($query) {
+                $query->whereNull('expires_at')->orWhere('expires_at', '>', now());
+            })
+            ->first();
+
+        if (!$promo) {
+            return response()->json([
+                'message' => __('Invalid or expired promo code.')
+            ], 400);
+        }
+
+        if ($promo->max_uses && $promo->used_count >= $promo->max_uses) {
+            return response()->json([
+                'message' => __('This promo code has reached its usage limit.')
+            ], 400);
+        }
+
+        return response()->json([
+            'message' => __('Promo code applied successfully!'),
+            'discount_percentage' => $promo->discount_percentage,
+        ]);
+    }
 }
